@@ -28,12 +28,12 @@ export default async function ProductPage({ params }: { params: Promise<{ id: st
 
   return (
     <>
-      <Link className="mb-5 inline-block text-sm font-semibold text-indigo-900 hover:underline" href="/">← Volver al catálogo</Link>
+      <Link className="mb-5 inline-block text-sm font-semibold text-sky-900 hover:underline" href="/">← Volver al catálogo</Link>
       <article className="panel grid items-center gap-6 sm:grid-cols-2">
         <div className="detail-visual"><ProductVisual name={product.nombre} imageUrl={product.ImageUrl} /></div>
         <div>
           <h1 className="break-words text-3xl font-bold">{product.nombre}</h1>
-          <p className="mt-3 text-2xl font-bold text-indigo-900">{formatPrice(product.precio)}</p>
+          <p className="mt-3 text-2xl font-bold text-sky-900">{formatPrice(product.precio)}</p>
           <p className="mt-6 break-words whitespace-pre-line text-slate-700">{product.descripcion || "Sin descripción."}</p>
         </div>
       </article>

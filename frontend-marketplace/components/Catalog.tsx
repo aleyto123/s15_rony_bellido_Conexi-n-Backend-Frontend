@@ -60,7 +60,7 @@ export default function Catalog({ products, categories }: { products: Product[];
                   <h3 className="break-words text-lg font-semibold">{product.nombre}</h3>
                   {product.descripcion && <p className="line-clamp-2 break-words text-sm text-slate-600">{product.descripcion}</p>}
                   <div className="mt-auto flex items-center justify-between gap-2 pt-4">
-                    <span className="text-xl font-bold text-indigo-950">{formatPrice(product.precio)}</span>
+                    <span className="text-xl font-bold text-sky-950">{formatPrice(product.precio)}</span>
                     <span className="card-arrow" aria-hidden="true">↗</span>
                   </div>
                 </div>

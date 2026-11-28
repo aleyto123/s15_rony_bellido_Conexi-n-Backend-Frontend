@@ -82,7 +82,7 @@ export default function AdminProducts({ categories }: { categories: Category[] }
     <>
       <h1 className="mb-8 text-3xl font-bold tracking-tight sm:text-4xl">Administración de productos</h1>
       {notice && (
-        <p className={`mb-5 rounded-lg border p-3 text-sm ${notice.error ? "border-red-200 bg-red-50 text-red-900" : "border-indigo-200 bg-indigo-50 text-indigo-950"}`} role={notice.error ? "alert" : "status"}>
+        <p className={`mb-5 rounded-lg border p-3 text-sm ${notice.error ? "border-red-200 bg-red-50 text-red-900" : "border-sky-200 bg-sky-50 text-sky-950"}`} role={notice.error ? "alert" : "status"}>
           {notice.message}
         </p>
       )}

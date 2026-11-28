@@ -1,5 +1,8 @@
-import AuthForm from "@/components/AuthForm";
+import type { Metadata } from "next";
+import AuthScreen from "@/components/AuthScreen";
+
+export const metadata: Metadata = { title: "Iniciar sesión" };
 
 export default function LoginPage() {
-  return <AuthForm />;
+  return <AuthScreen />;
 }

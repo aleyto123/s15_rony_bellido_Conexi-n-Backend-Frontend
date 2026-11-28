@@ -13,6 +13,7 @@ export default async function HomePage() {
 
   return (
     <>
+      <div className="catalog-backdrop" aria-hidden="true" />
       <section className="catalog-hero">
         <div className="hero-content">
           <h1>Tecnología para<br className="hidden sm:inline" /> tu día a día.</h1>

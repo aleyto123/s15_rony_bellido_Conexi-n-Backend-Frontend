@@ -259,3 +259,23 @@ button { @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-60; 
 @media (prefers-reduced-motion: reduce) {
   .mm-login-art { animation: none; }
 }
+/* Fondo del catálogo, independiente de las tarjetas y del formulario de acceso. */
+body:has(.catalog-backdrop) { isolation: isolate; }
+.catalog-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 100% 13%, #78bed457, transparent 46%),
+    radial-gradient(ellipse at 0% 78%, #7baac64d, transparent 48%),
+    linear-gradient(150deg, #f5fbfd, #e8f2f7 56%, #d9e9f2);
+}
+.catalog-backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, #22597536 .8px, transparent 1px);
+  background-size: 20px 20px;
+  mask-image: linear-gradient(90deg, #000 0%, transparent 30%, transparent 70%, #000 100%);
+}

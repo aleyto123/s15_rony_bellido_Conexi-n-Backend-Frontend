@@ -1,3 +1,6 @@
 node_modules/
 .env*
 npm-debug.log*
+
+# Mantener los archivos de agentes fuera del repositorio.
+AGENTS.md

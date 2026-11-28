@@ -30,7 +30,7 @@ yarn-debug.log*
 yarn-error.log*
 .pnpm-debug.log*
 
-# env files (can opt-in for committing if needed)
+# Los archivos .env se mantienen fuera de Git, incluidos los ejemplos.
 .env*
 
 # vercel

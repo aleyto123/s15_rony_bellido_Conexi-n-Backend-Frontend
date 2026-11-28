@@ -6,16 +6,18 @@
   "main": "src/server.js",
   "type": "commonjs",
   "engines": {
-    "node": ">=18.18"
+    "node": ">=24"
   },
   "scripts": {
     "start": "node src/server.js",
-    "dev": "nodemon src/server.js"
+    "dev": "nodemon src/server.js",
+    "demo": "node scripts/create-demo.js"
   },
   "dependencies": {
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
+    "express-rate-limit": "^8.7.5",
     "mysql2": "^3.15.3",
     "sequelize": "^6.37.7"
   },

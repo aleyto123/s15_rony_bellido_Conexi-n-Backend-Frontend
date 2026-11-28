@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+body {
+  background: #f7f7fc;
+  color: #18162b;
+  font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+.shell { @apply mx-auto w-full max-w-6xl px-5 sm:px-8; }
+.panel { @apply rounded-2xl border border-indigo-950/10 bg-white p-5 shadow-sm sm:p-6; }
+.field { @apply mt-1 block w-full rounded-xl border border-indigo-950/15 bg-white px-4 py-2.5; }
+.action { @apply inline-flex items-center justify-center rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-indigo-900; }
+.secondary { @apply rounded-xl border border-indigo-950/15 px-3 py-2 text-sm font-semibold hover:bg-indigo-50; }
+button { @apply cursor-pointer disabled:cursor-not-allowed disabled:opacity-60; }
+:focus-visible { outline: 2px solid #5140c6; outline-offset: 3px; }
+
+.brand-mark {
+  @apply grid size-9 place-items-center rounded-xl bg-indigo-700 text-sm font-black text-white;
+}
+
+.catalog-hero {
+  background: linear-gradient(90deg, #171033 5%, #171033e8 29%, #17103338 63%, transparent),
+    #171033 url("/marketplace-hero.png") center right / cover no-repeat;
+  border-radius: 26px;
+  color: white;
+}
+
+.hero-content { @apply px-6 py-10 sm:px-12 sm:py-14; }
+.hero-content h1 { @apply text-4xl font-extrabold leading-[1.05] tracking-tight sm:text-6xl; }
+.hero-content p { @apply mt-5 max-w-xs text-sm leading-relaxed text-indigo-100 sm:text-base; }
+.hero-action { @apply mt-7 inline-flex items-center gap-3 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-indigo-950 hover:bg-indigo-100; }
+
+.catalog-controls { @apply grid gap-2 sm:grid-cols-[minmax(0,1fr)_auto_auto]; }
+.catalog-controls .field { @apply mt-0; }
+.product-card { @apply h-full overflow-hidden rounded-2xl border border-indigo-950/10 bg-white shadow-sm transition duration-200 hover:-translate-y-0.5 hover:shadow-lg; }
+.product-visual { @apply flex h-45 items-center justify-center overflow-hidden bg-[#e6e2fa]; }
+.product-art {
+  width: min(100%, 204px);
+  aspect-ratio: 1;
+  background-image: url("/product-illustrations.png");
+  background-repeat: no-repeat;
+  background-size: 300% 200%;
+}
+.art-laptop { background-position: left top; }
+.art-mouse { background-position: center top; }
+.art-monitor { background-position: right top; }
+.art-keyboard { background-position: left bottom; }
+.art-headphones { background-position: center bottom; }
+.art-watch { background-position: right bottom; }
+.visual-placeholder { @apply text-6xl font-light text-indigo-500; }
+.card-arrow { @apply grid size-9 place-items-center rounded-full bg-indigo-50 font-bold text-indigo-800; }
+.product-card a:hover .card-arrow { @apply bg-indigo-700 text-white; }
+.detail-visual .product-visual { @apply h-64 rounded-2xl sm:h-80; }
+.detail-visual .product-art { width: min(100%, 308px); }
+
+@media (width < 640px) {
+  .catalog-hero {
+    background-image: linear-gradient(90deg, #171033f5, #171033c9 65%, #17103388), url("/marketplace-hero.png");
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .product-card { transition: none; }
+  .product-card:hover { translate: none; }
+}

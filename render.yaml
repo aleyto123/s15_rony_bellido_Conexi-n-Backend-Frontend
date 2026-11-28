@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: mini-marketplace-api
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: MYSQL_PUBLIC_URL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

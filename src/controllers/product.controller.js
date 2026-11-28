@@ -1,16 +1,17 @@
 const Product = require('../models/Product');
+const Category = require('../models/Category');
 
 function reply(res, status, message, data = null) {
   return res.status(status).json({ success: status < 400, message, data });
 }
 
-function productInput(req, res, requireAll) {
+async function productInput(req, res, requireAll) {
   if (!req.body || Array.isArray(req.body) || typeof req.body !== 'object') {
     reply(res, 400, 'Envía los datos del producto como JSON');
     return;
   }
 
-  const { nombre, precio, descripcion } = req.body;
+  const { nombre, precio, descripcion, CategoryId, ImageUrl } = req.body;
   if ((requireAll || nombre !== undefined) &&
       (typeof nombre !== 'string' || !nombre.trim() || Array.from(nombre.trim()).length > 100)) {
     reply(res, 400, 'El nombre debe tener entre 1 y 100 caracteres');
@@ -28,7 +29,23 @@ function productInput(req, res, requireAll) {
     return;
   }
 
+  if (CategoryId !== undefined && CategoryId !== null &&
+      (!Number.isInteger(CategoryId) || CategoryId < 1 || CategoryId > 2147483647 || !await Category.findByPk(CategoryId))) {
+    reply(res, 400, 'Elige una categoría válida');
+    return;
+  }
+
+  if (ImageUrl !== undefined && ImageUrl !== null) {
+    const url = typeof ImageUrl === 'string' && ImageUrl.length <= 2048 ? URL.parse(ImageUrl) : null;
+    if (url?.protocol !== 'https:' || url.username || url.password) {
+      reply(res, 400, 'La imagen debe tener una URL HTTPS válida');
+      return;
+    }
+  }
+
   const values = {};
+  if (CategoryId !== undefined) values.CategoryId = CategoryId;
+  if (ImageUrl !== undefined) values.ImageUrl = ImageUrl;
   if (nombre !== undefined) values.nombre = nombre.trim();
   if (precio !== undefined) values.precio = precio;
   if (descripcion !== undefined) values.descripcion = descripcion;
@@ -55,14 +72,14 @@ exports.getProductById = (req, res) => {
 };
 
 exports.createProduct = async (req, res) => {
-  const values = productInput(req, res, true);
+  const values = await productInput(req, res, true);
   if (!values) return;
   const product = await Product.create(values);
   return reply(res, 201, 'Producto creado correctamente', product);
 };
 
 exports.updateProduct = async (req, res) => {
-  const values = productInput(req, res, false);
+  const values = await productInput(req, res, false);
   if (!values) return;
   const product = await req.product.update(values);
   return reply(res, 200, 'Producto actualizado correctamente', product);

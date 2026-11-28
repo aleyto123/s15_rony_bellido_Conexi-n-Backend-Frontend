@@ -8,10 +8,10 @@ async function startServer() {
 
   await sequelize.authenticate();
   console.log('Conexión a la base de datos establecida');
-  await sequelize.sync();
+  await require('./config/schema')();
   console.log('Modelos sincronizados');
 
-  const server = app.listen(port, '127.0.0.1', () => {
+  const server = app.listen(port, process.env.RENDER ? '0.0.0.0' : '127.0.0.1', () => {
     console.log('Servidor corriendo en http://localhost:' + port);
   });
   server.on('error', (error) => {

@@ -2,11 +2,37 @@ const express = require('express');
 const cors = require('cors');
 const productsRouter = require('./routes/products');
 
-const app = express();
+const authRouter = require('./routes/auth');
+const { requireSession } = require('./auth');
+const Category = require('./models/Category');
 
-app.use(cors());
+const app = express();
+if (process.env.RENDER) app.set('trust proxy', 1);
+const allowedOrigins = new Set(
+  (process.env.CORS_ORIGINS || '').split(',').map((value) => value.trim().replace(/\/$/, '')).filter(Boolean)
+);
+if (!process.env.RENDER) {
+  allowedOrigins.add('http://localhost:3000');
+  allowedOrigins.add('http://127.0.0.1:3000');
+}
+
+app.use(cors({
+  origin(origin, callback) {
+    callback(null, Boolean(origin && allowedOrigins.has(origin)));
+  }
+}));
+app.use('/api', (req, res, next) => {
+  res.set('Cache-Control', 'no-store');
+  next();
+});
 app.use(express.json());
+app.use('/api/auth', authRouter);
 app.use('/api/products', productsRouter);
+app.get('/api/categories', requireSession, async (req, res) => {
+  const categories = await Category.findAll({ order: [['name', 'ASC']] });
+  res.json({ success: true, message: 'Categorías obtenidas', data: categories });
+});
+app.get('/health', (req, res) => res.json({ status: 'ok' }));
 app.get('/', (req, res) => res.json({ message: 'API E-commerce funcionando' }));
 app.use((req, res) => res.status(404).json({ error: 'Ruta no encontrada' }));
 

@@ -1,8 +1,9 @@
 "use client";
 
+import { LogOut } from "lucide-react";
 import { useState } from "react";
 
-export default function LogoutButton() {
+export default function LogoutButton({ showIcon = false }: { showIcon?: boolean }) {
   const [error, setError] = useState(false);
   const [busy, setBusy] = useState(false);
   async function logout() {
@@ -18,5 +19,13 @@ export default function LogoutButton() {
       setError(true);
     }
   }
-  return <div><button type="button" className="secondary" onClick={logout} disabled={busy}>Cerrar sesión</button>{error && <p className="mt-1 text-xs text-red-800" role="alert">No se pudo cerrar sesión.</p>}</div>;
+  return (
+    <div>
+      <button type="button" className="secondary" onClick={logout} disabled={busy}>
+        <span hidden={!showIcon} aria-hidden="true"><LogOut size={17} /></span>
+        <span>Cerrar sesión</span>
+      </button>
+      {error && <p className="mt-1 text-xs text-red-800" role="alert">No se pudo cerrar sesión.</p>}
+    </div>
+  );
 }

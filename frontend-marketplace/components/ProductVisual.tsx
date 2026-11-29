@@ -7,6 +7,10 @@ const illustrations = [
   { pattern: /smartwatch|mi band|reloj/i, style: "art-watch" },
 ];
 
+export function hasProductVisual(name: string, imageUrl?: string | null) {
+  return Boolean(imageUrl) || illustrations.some(({ pattern }) => pattern.test(name));
+}
+
 export default function ProductVisual({ name, imageUrl }: { name: string; imageUrl?: string | null }) {
   if (imageUrl) {
     return (
